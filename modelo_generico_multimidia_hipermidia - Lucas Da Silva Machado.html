@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modelo genérico de site educacional multimídia e hipermídia.">
+    <title>Explore e Aprenda | Site Educacional</title>
+    <style>
+        :root {
+            --primary: #185a96;
+            --secondary: #e6f1fb;
+            --accent: #e9a23b;
+            --ink: #243447;
+            --muted: #5b6b7a;
+            --surface: #fff;
+            --bg: #f4f8fc;
+            --line: #d8e3ee;
+            --radius: 18px;
+            --shadow: 0 8px 24px #123b6812
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+        }
+
+        a {
+            color: var(--primary)
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        .skip {
+            position: absolute;
+            left: -9999px
+        }
+
+        .skip:focus {
+            left: 1rem;
+            top: 1rem;
+            background: #fff;
+            padding: .7rem;
+            z-index: 99
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 20
+        }
+
+        .nav {
+            max-width: 1120px;
+            margin: auto;
+            padding: .8rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: space-between
+        }
+
+        .brand {
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.1rem
+        }
+
+        .navlinks {
+            display: flex;
+            gap: .9rem;
+            flex-wrap: wrap
+        }
+
+        .navlinks a {
+            text-decoration: none;
+            font-size: .92rem;
+            font-weight: 650
+        }
+
+        .tools {
+            display: flex;
+            gap: .4rem
+        }
+
+        .smallbtn,
+        .btn {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            padding: .55rem .8rem;
+            border-radius: 999px
+        }
+
+        .btn.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white
+        }
+
+        .btn:hover,
+        .smallbtn:hover {
+            filter: brightness(.96)
+        }
+
+        main {
+            max-width: 1120px;
+            margin: auto;
+            padding: 1.2rem
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #123b68, #2878b5);
+            color: white;
+            border-radius: 26px;
+            padding: clamp(2rem, 6vw, 4.5rem);
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 2rem;
+            align-items: center;
+            overflow: hidden
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            font-size: .78rem;
+            font-weight: 800;
+            color: #d3e8fa
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            line-height: 1.05;
+            margin: .6rem 0 1rem
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: #e5f1fb
+        }
+
+        .hero-art {
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 4/3;
+            border: 1px solid #ffffff55;
+            border-radius: 30px;
+            overflow: hidden;
+            background: radial-gradient(circle at 30% 30%, #e9a23b 0 10%, transparent 11%), radial-gradient(circle at 70% 60%, #b8d8f2 0 17%, transparent 18%), linear-gradient(135deg, #ffffff22, #ffffff08);
+            display: grid;
+            place-items: center;
+            font-size: 5rem
+        }
+
+        .hero-art img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit
+        }
+
+        section {
+            padding: 2.8rem 0;
+            scroll-margin-top: 90px
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 1rem;
+            margin-bottom: 1.2rem
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: clamp(1.5rem, 3vw, 2.2rem)
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 1.1rem;
+            box-shadow: var(--shadow)
+        }
+
+        .card h3 {
+            margin: .3rem 0
+        }
+
+        .icon {
+            font-size: 1.8rem
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: .2rem .55rem;
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 750
+        }
+
+        .media-placeholder {
+            aspect-ratio: 16/9;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #d8e9f7, #f5e5c9);
+            display: grid;
+            place-items: center;
+            color: #315b83;
+            font-size: 2.4rem;
+            margin-bottom: .8rem
+        }
+
+        .media-placeholder small {
+            display: block;
+            font-size: .75rem
+        }
+
+        .video-container {
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            border-radius: 13px;
+            margin-bottom: .8rem
+        }
+
+        .image-container {
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            border-radius: 13px;
+            background: var(--secondary);
+            margin-bottom: .8rem
+        }
+
+        .image-container img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain
+        }
+
+        .image-caption {
+            color: var(--muted);
+            font-size: .92rem;
+            margin: 0
+        }
+
+        .video-container iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0
+        }
+
+        .spotify-container iframe {
+            display: block;
+            width: 100%;
+            height: 152px;
+            border: 0;
+            border-radius: 12px
+        }
+
+        .podcast-transcript iframe {
+            display: block;
+            width: 100%;
+            height: 500px;
+            border: 0;
+            border-radius: 12px
+        }
+
+        .transcript {
+            margin: .8rem 0 0;
+        }
+
+        .transcript-controls {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            flex-wrap: wrap;
+            margin: .8rem 0
+        }
+
+        .transcript-status {
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .transcript-line {
+            display: flex;
+            align-items: baseline;
+            gap: .7rem;
+            padding: .35rem .5rem;
+            border-radius: 8px;
+            scroll-margin: 1rem
+        }
+
+        .transcript-line.is-active {
+            background: var(--secondary)
+        }
+
+        .transcript-time {
+            flex: 0 0 auto;
+            border: 0;
+            border-radius: 6px;
+            padding: .1rem .35rem;
+            background: transparent;
+            color: var(--primary);
+            font: inherit;
+            font-weight: 750
+        }
+
+        .transcript-time:hover {
+            text-decoration: underline
+        }
+
+        .timeline {
+            border-left: 3px solid var(--primary);
+            margin: 1rem 0 1rem 1rem;
+            padding-left: 1.3rem
+        }
+
+        .event {
+            margin: 0 0 1.2rem;
+            position: relative
+        }
+
+        .exploration-path {
+            list-style: none;
+            counter-reset: path-step;
+            padding: 0;
+            margin: 1rem 0 0
+        }
+
+        .exploration-path li {
+            counter-increment: path-step;
+            position: relative;
+            padding: 0 0 1rem 2.4rem
+        }
+
+        .exploration-path li::before {
+            content: counter(path-step);
+            position: absolute;
+            left: 0;
+            top: .1rem;
+            display: grid;
+            place-items: center;
+            width: 1.7rem;
+            height: 1.7rem;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: var(--primary);
+            font-weight: 750
+        }
+
+        .exploration-path li:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: .82rem;
+            top: 1.9rem;
+            bottom: .1rem;
+            border-left: 2px solid var(--line)
+        }
+
+        .exploration-path a {
+            font-weight: 700
+        }
+
+        .event:before {
+            content: "";
+            width: 13px;
+            height: 13px;
+            background: var(--accent);
+            border: 3px solid white;
+            border-radius: 50%;
+            position: absolute;
+            left: -1.83rem;
+            top: .3rem;
+            box-shadow: 0 0 0 1px var(--primary)
+        }
+
+        details {
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: .9rem 1rem;
+            border-radius: 12px;
+            margin: .6rem 0
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--primary)
+        }
+
+        .quiz-q {
+            padding: 1rem;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            margin: .8rem 0
+        }
+
+        .quiz-q label {
+            display: block;
+            margin: .35rem 0
+        }
+
+        .feedback {
+            font-weight: 700;
+            margin-top: .8rem
+        }
+
+        .resource-list a {
+            display: block;
+            padding: .6rem 0;
+            border-bottom: 1px solid var(--line);
+            text-decoration: none
+        }
+
+        .credit-list {
+            padding-left: 1.2rem
+        }
+
+        .credit-list li {
+            margin: .65rem 0
+        }
+
+        footer {
+            background: #123b68;
+            color: #e8f2fb;
+            padding: 2rem 1.2rem;
+            margin-top: 2rem
+        }
+
+        footer .inner {
+            max-width: 1120px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap
+        }
+
+        #topBtn {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            border: 0;
+            background: var(--accent);
+            color: #243447;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow)
+        }
+
+        .high-contrast {
+            --bg: #fff;
+            --surface: #fff;
+            --ink: #000;
+            --muted: #222;
+            --primary: #003b70;
+            --secondary: #e8f3ff;
+            --line: #555
+        }
+
+        .large-text {
+            font-size: 19px
+        }
+
+        @media(max-width:800px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .hero-art {
+                justify-self: center
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .nav {
+                align-items: flex-start;
+                flex-wrap: wrap
+            }
+
+            .navlinks {
+                order: 3;
+                width: 100%;
+                overflow: auto;
+                flex-wrap: nowrap;
+                padding: .25rem 0
+            }
+
+            .navlinks a {
+                white-space: nowrap
+            }
+        }
+
+        @media(max-width:540px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .section-head {
+                display: block
+            }
+
+            .tools {
+                margin-left: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <header>
+        <nav class="nav" aria-label="Navegação principal">
+            <a class="brand" href="#inicio">✦ Explore e Aprenda</a>
+            <div class="navlinks">
+                <a href="#tema">Conheça</a><a href="#multimidia">Multimídia</a><a href="#explore">Explore</a><a
+                    href="#atividade">Atividades</a><a href="#materiais">Materiais</a>
+            </div>
+            <div class="tools"><button class="smallbtn" id="fontBtn"
+                    aria-label="Aumentar tamanho do texto">A+</button><button class="smallbtn" id="contrastBtn"
+                    aria-label="Alternar alto contraste">◐</button></div>
+        </nav>
+    </header>
+    <main id="conteudo">
+        <section class="hero" id="inicio">
+            <div>
+                <div class="eyebrow">Ambiente de aprendizagem • Modelo editável</div>
+                <h1>Explorando os protocolos de comunicação</h1>
+                <p>Explore conteúdos, imagens, sons, vídeos e atividades interativas. Este espaço foi criado para
+                    aprender investigando, conectando informações e experimentando.</p>
+                <a class="btn primary" href="#tema">Começar a explorar →</a>
+            </div>
+            <div class="hero-art" role="img" aria-label="Ilustração abstrata decorativa">
+                <img src="https://www.opservices.com.br/wp-content/uploads/2019/01/Principais-Protocolos-de-Rede.pngcapa.png"
+                    alt="Diagrama que apresenta as camadas dos modelos OSI e TCP/IP">
+            </div>
+        </section>
+        <section id="tema">
+            <div class="section-head">
+                <div><span class="tag">01 • CONHEÇA</span>
+                    <h2>Descubra o tema</h2>
+                </div>
+                <p class="muted">Apresente aqui os conceitos essenciais.</p>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <div class="icon">📘</div>
+                    <h3>O que é?</h3>
+                    <p>Os protocolos de comunicação são conjuntos de regras que definem como os dados são transmitidos e
+                        recebidos em uma rede.</p>
+                </article>
+                <article class="card">
+                    <div class="icon">🔎</div>
+                    <h3>Por que é importante?</h3>
+                    <p>Eles garantem que dispositivos diferentes possam se comunicar de forma eficiente e segura,
+                        permitindo a troca de informações na internet e em redes locais.
+                    </p>
+                </article>
+                <article class="card">
+                    <div class="icon">💡</div>
+                    <h3>Você sabia?</h3>
+                    <p>Os protocolos de comunicação são fundamentais para o funcionamento da internet e permitem que
+                        dispositivos de diferentes fabricantes se comuniquem entre si.</p>
+                </article>
+            </div>
+        </section>
+        <section id="multimidia">
+            <div class="section-head">
+                <div><span class="tag">02 • MULTIMÍDIA</span>
+                    <h2>Veja, ouça e assista</h2>
+                </div>
+                <p class="muted">Combine diferentes linguagens e formatos.</p>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <h3>Galeria de imagens</h3>
+                    <figure>
+                        <div class="image-container">
+                            <img src="https://dhg1h5j42swfq.cloudfront.net/2023/11/10174749/image-153.png"
+                                alt="Diagrama que apresenta as camadas dos modelos OSI e TCP/IP">
+                        </div>
+                        <figcaption class="image-caption">Diagrama das camadas dos modelos OSI e TCP/IP e da relação
+                            entre elas.</figcaption>
+                    </figure>
+                </article>
+                <article class="card">
+                    <h3>Vídeo educativo</h3>
+                    <div class="video-container">
+                        <iframe id="educational-video" src="https://www.youtube.com/embed/c5vfwNBbl4g?enablejsapi=1"
+                            title="OSI x TCP/IP: O que todo aluno de redes precisa saber"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <details>
+                        <summary>Transcrição do vídeo</summary>
+                        <div class="transcript-controls">
+                            <label><input id="follow-transcript" type="checkbox"> Acompanhar vídeo</label>
+                            <span id="transcript-status" class="transcript-status" aria-live="polite">Selecione um
+                                horário para ir até esse trecho do vídeo.</span>
+                        </div>
+                        <div id="transcript-content" class="transcript">0:00 Esse é o vídeo que todo aluno que começou a
+                            estudar rede de computadores quer encontrar na internet. Uma comparação tintim por tintim do
+                            modelo OSI e do TCP/IP. Nesse vídeo eu vou te explicar o que são esses modelos, quais são
+                            suas camadas e o que eles têm em comum. Se você não sabe nada sobre o assunto, não se
+                            preocupe que eu vou explicar tudo de uma maneira fácil de entender. Vamos começar.
+
+                            0:23 O modelo OSI
+                            0:23 O modelo OSI, ou modelo de referência OSI, é um modelo teórico desenvolvido pela ISO,
+                            que é uma organização internacional de normalização. Esse modelo descreve como os dados são
+                            transmitidos em uma rede de computadores. Ele foi criado na década de 1980 e é dividido em
+                            sete camadas: camada física, camada de enlace de dados, camada de rede, camada de
+                            transporte, camada de sessão, camada de apresentação e camada de aplicação.
+
+                            0:49 Se você quer ver um vídeo que fala só sobre o modelo OSI, eu tenho um vídeo aqui no
+                            canal; vou deixar aqui no card para você.
+
+                            0:56 As sete camadas do modelo OSI
+                            0:56 Agora vamos entender de uma maneira bem simples o que cada camada faz. A camada física
+                            é a camada mais baixa do modelo OSI. Ela lida com a transmissão dos bits de um computador
+                            para o outro. Nessa camada, os bits são convertidos em sinais elétricos e são enviados por
+                            meio de conexões guiadas ou não guiadas. Para saber mais sobre esses equipamentos de rede de
+                            computadores, você pode assistir à playlist sobre equipamentos essenciais de rede aqui no
+                            canal. O link está aqui em cima no card.
+
+                            1:22 Já a camada de enlace de dados lida com a transmissão dos quadros de dados entre dois
+                            computadores da mesma rede. O que isso quer dizer? Quer dizer que aqueles bits que são
+                            transferidos pela camada física ganham um novo significado e são tratados de uma maneira
+                            mais específica para garantir essa comunicação. Então, essa camada vai garantir que os dados
+                            sejam entregues sem erros e na ordem correta. É o que chamamos de entrega nó a nó ou entrega
+                            fim a fim, que nada mais é do que o fato de uma informação sair de um ponto e chegar no
+                            outro ponto exatamente do mesmo jeito.
+
+                            1:58 Sabe quando a gente brincava de telefone sem fio quando era criança e alguém mudava a
+                            mensagem no meio do caminho? Então, isso é o oposto do que a camada de enlace quer fazer. A
+                            camada de enlace quer entregar a mensagem certinha, do jeito que foi enviada. Aqui no canal
+                            também temos vários vídeos sobre a camada de enlace que estão todos organizados em uma
+                            playlist para você. O card está aqui em cima.
+
+                            2:18 Camada de rede
+                            2:18 A camada de rede é responsável pelo roteamento dos dados na rede. Ela determina o
+                            melhor caminho para os dados viajarem de um computador para o outro. É nessa camada que o
+                            endereço lógico de cada equipamento é estabelecido e também qual caminho será percorrido. É
+                            tipo um GPS. Temos a origem dos dados, você, e o destino, que vamos imaginar ser o servidor
+                            do YouTube, onde está armazenado este vídeo que você está assistindo.
+
+                            2:45 Para o seu navegador entregar esse vídeo, a informação precisa sair do seu computador
+                            ou do seu celular, viajar pela internet, passar por vários roteadores no meio do caminho até
+                            chegar no servidor do YouTube. A camada de rede vai reconhecer o endereço de origem, o
+                            endereço de destino e vai usar algoritmos de roteamento para determinar qual é o melhor
+                            caminho entre um ponto e o outro.
+
+                            3:09 Camada de transporte
+                            3:09 A camada de transporte é responsável pela transferência de dados de uma aplicação para
+                            outra. Enquanto a camada de rede estabeleceu a rota, a camada de transporte é responsável
+                            por percorrer esse caminho de forma a prover a entrega confiável de mensagens. Então,
+                            enquanto a camada de rede determinou qual o caminho, a camada de transporte vai determinar
+                            como percorrer essa rota. Ou seja, vai de carro, vai de bicicleta, vai de avião. Você
+                            entendeu a analogia?
+
+                            3:36 Camada de sessão
+                            3:36 A camada de sessão vai estabelecer, gerenciar e encerrar sessões de interação entre
+                            sistemas que se comunicam. Ela permite que os aplicativos troquem dados de forma
+                            sincronizada. É como quando vamos ligar para alguém: no momento da ligação, o telefone da
+                            outra pessoa toca e, quando ela atende, vocês dois conseguem se comunicar, ou seja, há uma
+                            sessão de comunicação. E esse é o papel da camada de sessão: garantir um controle de diálogo
+                            e sincronização.
+
+                            4:07 Camada de apresentação
+                            4:07 A camada de apresentação lida com as representações dos dados, ou seja, essa camada é
+                            responsável pela sintaxe e semântica das informações. Ela converte os dados de um formato
+                            para que possam ser compreendidos pelo receptor. Isso pode incluir a compressão ou
+                            criptografia de dados.
+
+                            4:27 Exemplo: se você tem um priminho, um bebezinho, e às vezes esse bebê fala alguma coisa
+                            ali porque quer água — “ah, ah, ah” — e aponta para a água, você fala assim: “Ã, o que está
+                            acontecendo? Ô, tia, vem cá, o que ele está querendo? Ele quer água?” Então, nesse contexto,
+                            existe uma apresentação de dados que precisa ser traduzida entre essas partes.
+
+                            4:49 Camada de aplicação
+                            4:49 E, por fim, a camada de aplicação. Essa camada é a que te permite usar a comunicação em
+                            uma rede. Ela vai fazer a interface com o usuário e disponibilizar serviços como e-mail,
+                            acesso à transferência de arquivos remotos, gerenciamento de bancos de dados compartilhados
+                            e outros tipos de serviços de informações distribuídas. Ou seja, é o que você vai fazer de
+                            fato.
+
+                            5:11 Eu estou preparando um outro vídeo aqui para o canal que vai falar só da camada de
+                            aplicação, que vai te fazer perceber que tudo que a gente faz na internet é uma aplicação, é
+                            um determinado serviço e, às vezes, você usa aí no seu dia a dia e nem percebe que é uma
+                            aplicação. Já se inscreve no canal e ativa o sininho para poder receber a notificação de
+                            quando esse vídeo ficar pronto. Vai ser em breve, hein? Fica de olho.
+
+                            5:33 Conhecendo o modelo TCP/IP
+                            5:33 E agora que a gente já definiu todas as sete camadas do modelo OSI, vamos colocar aqui
+                            do lado o modelo TCP/IP para poder já definir ele e comparar com esse modelo OSI que a gente
+                            acabou de ver. Quando a gente fala de modelo TCP/IP, a gente está falando do modelo de
+                            referência para as redes de computadores. Ele é amplamente usado na internet, também
+                            conhecido como pilha de protocolos TCP/IP.
+
+                            5:54 Esse modelo foi originalmente proposto com quatro camadas. E, quando a gente vai
+                            estudar esse modelo hoje nos livros de redes de computadores, a gente se depara com cinco
+                            camadas, que nada mais é do que adicionar a camada física.
+
+                            6:08 Então, o modelo TCP/IP tem aqui a camada física, que é equivalente à camada física do
+                            modelo OSI, ou seja, uma camada que é composta pelos equipamentos de rede, meios de
+                            transmissão, majoritariamente os meios de comunicação, sejam eles guiados ou não guiados,
+                            que é como os dados vão chegar de um lado até o outro.
+
+                            6:28 A camada superior é a camada de interface de rede ou camada de enlace de dados. Essa
+                            camada também é equivalente à camada do modelo OSI, que vai lidar com a transmissão dos bits
+                            de um computador para o outro, ou seja, garantir que esse bit vai sair da origem e vai
+                            chegar ao destino do mesmo jeito.
+
+                            6:46 Em seguida, temos a camada de internet, ou camada interrede, ou somente a camada de
+                            rede. Essa camada é equivalente à camada de rede do modelo OSI também. Ela vai lidar com
+                            esse roteamento dos dados e vai utilizar o endereçamento lógico dos equipamentos para poder
+                            desenhar essa rota e estabelecer o melhor caminho.
+
+                            7:06 A camada de transporte também é a mesma camada de transporte do modelo OSI. Ela define
+                            os dados em formato de segmentos e vai utilizar os protocolos TCP e UDP para fazer o
+                            transporte desses segmentos.
+
+                            7:20 E, por fim, nós temos aqui a camada de aplicação. A camada de aplicação no modelo
+                            TCP/IP é combinada com a camada de sessão e a camada de apresentação lá do modelo OSI para
+                            poder formar só essa camada de aplicação. Essa camada vai fornecer os serviços para os
+                            aplicativos, como transferência de arquivo, e-mail, navegação web, entre outros.
+
+                            7:42 Comparativo entre OSI e TCP/IP
+                            7:42 Agora que a gente já explicou as camadas do modelo OSI e do TCP/IP, vamos compará-los.
+                            O modelo OSI é um modelo teórico e foi desenvolvido para descrever como os dados são
+                            transmitidos entre sistemas abertos, em qualquer sistema aberto. Ele tem sete camadas e cada
+                            camada desempenha um papel específico na transmissão de dados.
+
+                            8:02 O TCP/IP, por outro lado, é um modelo prático que foi desenvolvido para ser utilizado
+                            na internet. Na verdade, a internet foi surgindo e o modelo foi sendo adaptado e percebido
+                            como a comunicação acontecia, e foram se dando nomes às situações. A partir do momento que
+                            as redes de computadores iniciaram, esse modelo foi sendo trabalhado aos poucos e os
+                            protocolos foram sendo embutidos.
+
+                            8:25 O nome desse modelo, TCP/IP, se dá justamente pelos dois protocolos que vêm sendo
+                            usados desde lá no início: o TCP e o IP. E, se você quer entender um pouquinho mais sobre
+                            essa relação do OSI e do TCP/IP nesse contexto histórico, de quem surgiu primeiro, tem esse
+                            outro vídeo aqui no canal que responde à pergunta de um aluno inscrito, demonstrando
+                            exatamente como surgiram esses modelos e como eles se relacionam.
+
+                            8:49 E, apesar de terem essas diferenças, os modelos OSI e TCP/IP têm muitas semelhanças.
+                            Ambos são compostos de camadas que lidam com a transmissão dos dados. Cada camada é
+                            responsável por uma tarefa específica e existe uma comunicação entre essas camadas, uma
+                            interface entre a camada inferior e a camada logo acima ou abaixo dela. É aí que a gente tem
+                            o conceito de encapsulamento, que é muito importante quando a gente está falando de modelo
+                            OSI e modelo TCP/IP.
+
+                            9:17 Espero que agora você tenha uma compreensão clara de como os dados são transmitidos em
+                            uma rede de computadores e como o modelo OSI e o TCP/IP descrevem esse processo. Obrigada
+                            por assistir. Curte o vídeo, se inscreve no canal e até a próxima. Bons estudos.
+
+                            9:35 [música]</div>
+                    </details>
+                </article>
+                <article class="card">
+                    <h3>Podcast ou narração</h3>
+                    <div class="spotify-container">
+                        <iframe src="https://open.spotify.com/embed/episode/2bMd81bLHa973THJ4SIK7z?utm_source=generator"
+                            title="Podcast sobre protocolos de rede no Spotify"
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"></iframe>
+                    </div>
+                    <details class="podcast-transcript">
+                        <summary>Transcrição do podcast</summary>
+                        <iframe src="https://podsqueeze.com/embedded/transcript/2QS64QaTaZrxDQW6ceP6nZ"
+                            title="Transcrição do podcast sobre protocolos de rede" loading="lazy"
+                            scrolling="no"></iframe>
+                    </details>
+                </article>
+            </div>
+        </section>
+        <section id="explore">
+            <div class="section-head">
+                <div><span class="tag">03 • HIPERMÍDIA</span>
+                    <h2>Explore conexões</h2>
+                </div>
+                <p class="muted">Permita diferentes caminhos de navegação.</p>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <div class="icon">🧭</div>
+                    <h3>Trilha de aprendizagem: protocolos de rede</h3>
+                    <p>Siga estas etapas para entender como os dispositivos trocam dados. Você também pode acessar
+                        cada assunto na ordem que preferir.</p>
+                    <ol class="exploration-path">
+                        <li><a href="#tema">Conheça os protocolos</a><br><span class="muted">Entenda o que são e por
+                                que permitem a comunicação entre dispositivos.</span></li>
+                        <li><a href="#multimidia">Veja os modelos OSI e TCP/IP</a><br><span class="muted">Assista ao
+                                vídeo, consulte a transcrição e explore o diagrama das camadas.</span></li>
+                        <li><a href="#explore">Explore a evolução das redes</a><br><span class="muted">Confira marcos
+                                como a ARPANET, a adoção do TCP/IP e a criação da Web.</span></li>
+                        <li><a href="#atividade">Teste seus conhecimentos</a><br><span class="muted">Responda ao quiz
+                                sobre IP, TCP e DNS.</span></li>
+                        <li><a href="#materiais">Aplique o que aprendeu</a><br><span class="muted">Faça o desafio
+                                prático e consulte os materiais de estudo.</span></li>
+                    </ol>
+                </article>
+                <article class="card">
+                    <div class="icon">🗓️</div>
+                    <h3>Linha do tempo</h3>
+                    <div class="timeline">
+                        <div class="event"><b>1969 - O nascimento da ARPANET</b><br><span class="muted"> Criada pelo
+                                Departamento de Defesa dos Estados Unidos (por meio da agência ARPA), foi a primeira
+                                rede de computadores a utilizar a comutação de pacotes. Em 29 de outubro de 1969,
+                                ocorreu a primeira transmissão bem-sucedida entre a Universidade da Califórnia em Los
+                                Angeles (UCLA) e o Instituto de Pesquisa de Stanford (SRI).
+                                acontecimento.</span></div>
+                        <div class="event"><b>1983 - A adoção do TCP/IP</b><br><span class="muted"> Em 1º de janeiro de
+                                1983, a ARPANET abandonou o antigo protocolo NCP e padronizou o uso do TCP/IP
+                                (desenvolvido por Vint Cerf e Bob Kahn). Essa padronização permitiu que diferentes redes
+                                ao redor do globo pudessem "conversar" entre si, formando a base técnica da Internet
+                                moderna.</span></div>
+                        <div class="event"><b>1990 - A criação da World Wide Web</b><br><span class="muted">No CERN, o
+                                cientista Tim Berners-Lee idealizou e desenvolveu a WWW, criando os conceitos de
+                                hipertexto (HTTP), linguagens de marcação (HTML) e os navegadores. Esse marco tirou as
+                                redes do ambiente estritamente técnico e acadêmico, transformando-as em um sistema
+                                global de informação acessível ao público geral.</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="icon">🗂️</div>
+                    <h3>Saiba mais</h3>
+                    <details>
+                        <summary>Encapsulamento de dados</summary>
+                        <p>Ao enviar uma informação pela rede, cada camada acrescenta dados de controle ao conteúdo
+                            recebido da camada superior. Por exemplo, a camada de transporte adiciona informações
+                            sobre as portas de origem e destino; a camada de rede acrescenta endereços IP; e a camada
+                            de enlace organiza os dados em quadros para a rede local. No destino, essas informações
+                            são removidas camada por camada até que o conteúdo chegue à aplicação.</p>
+                    </details>
+                    <details>
+                        <summary>TCP e UDP: confiabilidade ou rapidez</summary>
+                        <p>TCP estabelece uma conexão e controla a entrega dos dados, verificando perdas e mantendo
+                            a ordem dos segmentos. É útil quando a integridade da informação é importante, como no
+                            carregamento de páginas e na transferência de arquivos. UDP envia datagramas sem
+                            estabelecer essa conexão nem garantir entrega ou ordem; por isso, pode ser escolhido
+                            quando a rapidez e a baixa latência são prioritárias, como em chamadas de voz e vídeo ao
+                            vivo. A escolha depende do que a aplicação precisa.</p>
+                    </details>
+                </article>
+            </div>
+        </section>
+        <section id="atividade">
+            <div class="section-head">
+                <div><span class="tag">04 • APRENDA FAZENDO</span>
+                    <h2>Quiz: protocolos de rede</h2>
+                </div>
+                <p class="muted">Responda às questões sobre protocolos e modelos de comunicação em rede.</p>
+            </div>
+            <div class="card">
+                <form id="quiz">
+                    <div class="quiz-q">
+                        <p><b>1. Qual é a função principal do protocolo IP?</b></p>
+                        <label><input type="radio" name="q1" value="a"> Criptografar todas as mensagens da rede.</label>
+                        <label><input type="radio" name="q1" value="b"> Endereçar dispositivos e encaminhar pacotes
+                            entre redes.</label>
+                        <label><input type="radio" name="q1" value="c"> Traduzir nomes de domínio em endereços
+                            IP.</label>
+                    </div>
+                    <div class="quiz-q">
+                        <p><b>2. Qual característica é associada ao TCP?</b></p>
+                        <label><input type="radio" name="q2" value="a"> Entrega confiável e ordenada dos dados.</label>
+                        <label><input type="radio" name="q2" value="b"> Resolução de nomes de domínio.</label>
+                        <label><input type="radio" name="q2" value="c"> Envio de quadros somente dentro da rede
+                            local.</label>
+                    </div>
+                    <div class="quiz-q">
+                        <p><b>3. Para que serve o DNS?</b></p>
+                        <label><input type="radio" name="q3" value="a"> Para controlar o acesso físico ao
+                            roteador.</label>
+                        <label><input type="radio" name="q3" value="b"> Para dividir mensagens em quadros
+                            Ethernet.</label>
+                        <label><input type="radio" name="q3" value="c"> Para traduzir nomes de domínio, como
+                            exemplo.com, em endereços IP.</label>
+                    </div>
+                    <button class="btn primary" type="submit">Enviar respostas</button><button class="btn"
+                        type="reset">Refazer</button>
+                    <p class="feedback" id="result" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+        <section id="materiais">
+            <div class="section-head">
+                <div><span class="tag">05 • APROFUNDAMENTO</span>
+                    <h2>Materiais e referências</h2>
+                </div>
+            </div>
+            <div class="grid">
+                <article class="card resource-list">
+                    <h3>Materiais para estudar</h3>
+                    <a href="https://www.youtube.com/watch?v=c5vfwNBbl4g" target="_blank" rel="noopener noreferrer">↗
+                        Vídeo: modelos OSI e TCP/IP</a>
+                    <p class="muted">Revisão das camadas, diferenças e semelhanças entre os modelos.</p>
+                    <a href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank"
+                        rel="noopener noreferrer">↗ Guia: o que é DNS?</a>
+                    <p class="muted">Explicação sobre o funcionamento do DNS e sua importância na internet.</p>
+                    <a href="https://packet.school/en" target="_blank" rel="noopener noreferrer">Aprenda a fazer
+                        networking como se fosse um jogo</a>
+                    <p class="muted">Simulador de rede interativo para aprender conceitos de redes de computadores
+                </article>
+                <article class="card">
+                    <h3>Desafio de aprendizagem</h3>
+                    <p><strong>Desafio: acompanhe uma conexão de rede</strong></p>
+                    <p>Em dupla ou individualmente, escolha um site e descreva o caminho que uma solicitação
+                        percorre
+                        desde o dispositivo até o servidor. Relacione cada etapa aos protocolos e às camadas
+                        estudadas.
+                    </p>
+                    <p><strong>O que fazer:</strong></p>
+                    <ol>
+                        <li>Escolha um site e registre seu endereço (domínio).</li>
+                        <li>Explique como o DNS ajuda a localizar o servidor pelo nome do site.</li>
+                        <li>Descreva o papel do IP no endereçamento e encaminhamento dos pacotes.</li>
+                        <li>Compare o papel do TCP e do UDP no transporte dos dados e indique qual deles pode
+                            ser usado
+                            no cenário escolhido.</li>
+                        <li>Represente o percurso em um diagrama, relacionando os protocolos às camadas do
+                            modelo
+                            TCP/IP e, quando possível, às camadas correspondentes do modelo OSI.</li>
+                    </ol>
+                    <p><strong>Produto esperado:</strong> um diagrama com setas e uma explicação curta (de 1 a 2
+                        páginas ou 3 a 5 minutos de apresentação) que descreva cada etapa e use corretamente os
+                        termos
+                        DNS, IP, TCP/UDP e encapsulamento.</p>
+                    <p><strong>Critérios de avaliação:</strong></p>
+                    <ul>
+                        <li>Precisão na explicação das funções de DNS, IP e TCP/UDP (40%).</li>
+                        <li>Relação correta entre protocolos e camadas OSI/TCP/IP (30%).</li>
+                        <li>Clareza e organização do diagrama e da explicação (20%).</li>
+                        <li>Uso de fontes confiáveis, citadas no trabalho (10%).</li>
+                    </ul>
+                    <span class="tag">Atividade prática</span>
+                </article>
+                <article class="card">
+                    <h3>Créditos e referências</h3>
+                    <ul class="credit-list">
+                        <li><strong>Vídeo:</strong> “OSI x TCP/IP: O que todo aluno de redes precisa saber”.
+                            <a href="https://www.youtube.com/watch?v=c5vfwNBbl4g" target="_blank"
+                                rel="noopener noreferrer">Assistir no YouTube</a>.
+                        </li>
+                        <li><strong>Imagem:</strong> diagrama das camadas OSI e TCP/IP.
+                            <a href="https://dhg1h5j42swfq.cloudfront.net/2023/11/10174749/image-153.png"
+                                target="_blank" rel="noopener noreferrer">Arquivo da imagem</a>.
+                            Autoria e licença não identificadas na fonte consultada; confirme a permissão de uso
+                            antes de redistribuir.
+                        </li>
+                        <li><strong>Modelo OSI:</strong> ITU-T Recommendation X.200, <em>Open Systems
+                                Interconnection — Basic Reference Model</em>.
+                            <a href="https://www.itu.int/rec/T-REC-X.200/en" target="_blank"
+                                rel="noopener noreferrer">Referência oficial da ITU-T</a>.
+                        </li>
+                        <li><strong>Protocolo IP:</strong> IETF, RFC 791, <em>Internet Protocol</em>.
+                            <a href="https://www.rfc-editor.org/rfc/rfc791" target="_blank"
+                                rel="noopener noreferrer">RFC 791</a>.
+                        </li>
+                        <li><strong>Protocolo TCP:</strong> IETF, RFC 9293, <em>Transmission Control Protocol
+                                (TCP)</em>.
+                            <a href="https://www.rfc-editor.org/rfc/rfc9293" target="_blank"
+                                rel="noopener noreferrer">RFC 9293</a>.
+                        </li>
+                        <li><strong>DNS:</strong> IETF, RFC 1034, <em>Domain Names — Concepts and
+                                Facilities</em>,
+                            e RFC 1035, <em>Domain Names — Implementation and Specification</em>.
+                            <a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank"
+                                rel="noopener noreferrer">RFC 1034</a> ·
+                            <a href="https://www.rfc-editor.org/rfc/rfc1035" target="_blank"
+                                rel="noopener noreferrer">RFC 1035</a>.
+                        </li>
+                    </ul>
+                    <a href="#inicio">Voltar ao início ↑</a>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="inner">
+            <div><b>DISCIPLINA: MULTIMÍDIA E HIPERMÍDIA EM EDUCAÇÃO</b><br><span>Material educacional • Lucas Da Silva
+                    Machado</span>
+            </div>
+            <div>Este é um modelo demonstrativo. Personalize textos, mídias, links e atividades antes de publicar.</div>
+        </div>
+    </footer>
+    <button id="topBtn" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
+    <script>
+        const transcriptContent = document.getElementById('transcript-content');
+        const transcriptDetails = transcriptContent.closest('details');
+        const followTranscript = document.getElementById('follow-transcript');
+        const transcriptStatus = document.getElementById('transcript-status');
+        const transcriptEntries = [];
+        let currentTranscriptIndex = -1;
+        let videoPlayer;
+
+        for (const line of transcriptContent.textContent.split(/\r?\n/)) {
+            const match = line.trim().match(/^(\d+):(\d{2})\s*(.*)$/);
+            if (match) {
+                const seconds = Number(match[1]) * 60 + Number(match[2]);
+                const previousEntry = transcriptEntries[transcriptEntries.length - 1];
+                if (previousEntry && previousEntry.seconds === seconds) {
+                    if (match[3]) previousEntry.text += (previousEntry.text ? ' ' : '') + match[3];
+                } else {
+                    transcriptEntries.push({ seconds, text: match[3] });
+                }
+            } else if (line.trim() && transcriptEntries.length) {
+                const previousEntry = transcriptEntries[transcriptEntries.length - 1];
+                previousEntry.text += (previousEntry.text ? ' ' : '') + line.trim();
+            }
+        }
+
+        transcriptContent.replaceChildren();
+        transcriptEntries.forEach((entry, index) => {
+            const row = document.createElement('p');
+            row.className = 'transcript-line';
+            row.dataset.transcriptIndex = index;
+
+            const timestamp = document.createElement('button');
+            timestamp.type = 'button';
+            timestamp.className = 'transcript-time';
+            timestamp.textContent = `${Math.floor(entry.seconds / 60)}:${String(entry.seconds % 60).padStart(2, '0')}`;
+            timestamp.setAttribute('aria-label', `Ir para ${timestamp.textContent} do vídeo`);
+            timestamp.addEventListener('click', () => {
+                if (!videoPlayer) {
+                    transcriptStatus.textContent = 'O player ainda está carregando. Tente novamente em instantes.';
+                    return;
+                }
+                videoPlayer.seekTo(entry.seconds, true);
+                videoPlayer.playVideo();
+            });
+
+            row.append(timestamp, document.createTextNode(entry.text));
+            transcriptContent.append(row);
+        });
+
+        function updateTranscriptPosition() {
+            if (!videoPlayer || typeof videoPlayer.getCurrentTime !== 'function') return;
+
+            const currentTime = videoPlayer.getCurrentTime();
+            let activeIndex = -1;
+            for (let index = 0; index < transcriptEntries.length; index++) {
+                if (transcriptEntries[index].seconds <= currentTime) activeIndex = index;
+                else break;
+            }
+
+            if (activeIndex === currentTranscriptIndex) return;
+            currentTranscriptIndex = activeIndex;
+            transcriptContent.querySelectorAll('.transcript-line.is-active')
+                .forEach(row => row.classList.remove('is-active'));
+
+            if (activeIndex >= 0) {
+                const activeRow = transcriptContent.querySelector(`[data-transcript-index="${activeIndex}"]`);
+                activeRow.classList.add('is-active');
+                if (followTranscript.checked) {
+                    activeRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                }
+            }
+        }
+
+        followTranscript.addEventListener('change', () => {
+            if (followTranscript.checked) {
+                transcriptDetails.open = true;
+                updateTranscriptPosition();
+                if (!videoPlayer) transcriptStatus.textContent = 'Aguardando o player carregar para acompanhar a reprodução.';
+            }
+        });
+
+        window.onYouTubeIframeAPIReady = () => {
+            videoPlayer = new YT.Player('educational-video', {
+                events: {
+                    onReady: () => {
+                        transcriptStatus.textContent = 'Clique em um horário para ir até o trecho ou marque “Acompanhar vídeo”.';
+                        window.setInterval(updateTranscriptPosition, 500);
+                    },
+                    onError: () => {
+                        transcriptStatus.textContent = 'Não foi possível carregar o player. Você ainda pode ler a transcrição.';
+                    }
+                }
+            });
+        };
+
+        const youtubeApi = document.createElement('script');
+        youtubeApi.src = 'https://www.youtube.com/iframe_api';
+        document.head.append(youtubeApi);
+
+        document.getElementById('quiz').addEventListener('submit', function (e) {
+            e.preventDefault(); const answers = { q1: 'b', q2: 'a', q3: 'c' }; let score = 0;
+            for (const [q, a] of Object.entries(answers)) { const chosen = this.querySelector('input[name="' + q + '"]:checked'); if (chosen && chosen.value === a) score++; }
+            const msg = score === 3 ? 'Excelente! Você acertou todas as questões.' : score === 0 ? 'Continue estudando e tente novamente.' : 'Você acertou ' + score + ' de 3 questões. Revise os conteúdos e tente novamente.';
+            document.getElementById('result').textContent = msg + ' Pontuação: ' + score + '/3.';
+        });
+        document.getElementById('fontBtn').addEventListener('click', () => document.body.classList.toggle('large-text'));
+        document.getElementById('contrastBtn').addEventListener('click', () => document.body.classList.toggle('high-contrast'));
+        document.getElementById('topBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+
+</html>
